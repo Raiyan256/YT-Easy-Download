@@ -21,6 +21,9 @@ if exist "%TOOLS%\ffmpeg.exe" set /a FOUND+=1
 if exist "%TOOLS%\deno.exe" set /a FOUND+=1
 echo Checking tools... %FOUND%/3 found
 
+rem ===== Remove broken yt-dlp if it cannot run =====
+if exist "%TOOLS%\yt-dlp.exe" "%TOOLS%\yt-dlp.exe" --version >nul 2>&1
+if errorlevel 1 if exist "%TOOLS%\yt-dlp.exe" del /f /q "%TOOLS%\yt-dlp.exe"
 rem ===== Download missing tools from official sources =====
 if not exist "%TOOLS%\yt-dlp.exe" (
   echo Downloading yt-dlp from official GitHub...
