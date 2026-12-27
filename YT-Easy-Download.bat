@@ -68,9 +68,9 @@ echo.
 set /p CHOICE=Choose 1, 2 or 3: 
 echo.
 rem ===== Download =====
-if "%CHOICE%"=="2" goto audio
-if "%CHOICE%"=="3" goto best
-if "%CHOICE%"=="1" goto normal
+if "%CHOICE%" == "2" goto audio
+if "%CHOICE%" == "3" goto best
+if "%CHOICE%" == "1" goto normal
 echo Invalid choice. Run again and choose 1, 2 or 3.
 pause
 exit /b
@@ -85,8 +85,8 @@ goto done
 :done
 set "DLERR=%ERRORLEVEL%"
 echo.
-if not "%DLERR%"=="0" echo Download failed. Check link and internet.
-if "%DLERR%"=="0" echo Done. Check Video or Audio folder
+if not "%DLERR%" == "0" echo Download failed. Check link and internet.
+if "%DLERR%" == "0" echo Done. Check Video or Audio folder
 pause
 exit /b
 :nolink
