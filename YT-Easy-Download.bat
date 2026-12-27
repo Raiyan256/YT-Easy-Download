@@ -85,5 +85,10 @@ goto done
 :done
 set "DLERR=%ERRORLEVEL%"
 echo.
-if not "%DLERR%"=="0" ( echo Download failed. Check link and internet. ) else ( echo Done. Check Video or Audio folder )
+if not "%DLERR%"=="0" echo Download failed. Check link and internet.
+if "%DLERR%"=="0" echo Done. Check Video or Audio folder
+pause
+exit /b
+:nolink
+echo No link given.
 pause
