@@ -59,7 +59,7 @@ echo Tools ready %FOUND%/3. Python is not needed.
 echo.
 rem ===== Ask user =====
 set /p URL=Paste video link and press Enter: 
-if --no-playlist "%URL%"=="" ( echo No link given. & pause & exit /b )
+if "%URL%" == "" goto nolink
 echo.
 echo 1. Video normal
 echo 2. Audio MP3
