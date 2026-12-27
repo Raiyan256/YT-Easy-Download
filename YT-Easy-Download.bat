@@ -59,7 +59,7 @@ echo Tools ready %FOUND%/3. Python is not needed.
 echo.
 rem ===== Ask user =====
 set /p URL=Paste video link and press Enter: 
-if --no-playlist "!URL!"=="" ( echo No link given. & pause & exit /b )
+if --no-playlist "%URL%"=="" ( echo No link given. & pause & exit /b )
 echo.
 echo 1. Video normal
 echo 2. Audio MP3
@@ -75,13 +75,13 @@ echo Invalid choice. Run again and choose 1, 2 or 3.
 pause
 exit /b
 :audio
-"%TOOLS%\yt-dlp.exe" --ffmpeg-location "%TOOLS%" --js-runtimes "deno:%TOOLS%\deno.exe" -x --audio-format mp3 -o "Audio\%%(title)s.%%(ext)s" --no-playlist "!URL!"
+"%TOOLS%\yt-dlp.exe" --ffmpeg-location "%TOOLS%" --js-runtimes "deno:%TOOLS%\deno.exe" -x --audio-format mp3 -o "Audio\%%(title)s.%%(ext)s" --no-playlist "%URL%"
 goto done
 :best
-"%TOOLS%\yt-dlp.exe" --ffmpeg-location "%TOOLS%" --js-runtimes "deno:%TOOLS%\deno.exe" -f "bestvideo[vcodec^=avc1]+bestaudio/bestvideo+bestaudio" --merge-output-format mp4 -o "Video\%%(title)s.%%(ext)s" --no-playlist "!URL!"
+"%TOOLS%\yt-dlp.exe" --ffmpeg-location "%TOOLS%" --js-runtimes "deno:%TOOLS%\deno.exe" -f "bestvideo[vcodec^=avc1]+bestaudio/bestvideo+bestaudio" --merge-output-format mp4 -o "Video\%%(title)s.%%(ext)s" --no-playlist "%URL%"
 goto done
 :normal
-"%TOOLS%\yt-dlp.exe" --ffmpeg-location "%TOOLS%" --js-runtimes "deno:%TOOLS%\deno.exe" -f "best[vcodec^=avc1]/best" -o "Video\%%(title)s.%%(ext)s" --no-playlist "!URL!"
+"%TOOLS%\yt-dlp.exe" --ffmpeg-location "%TOOLS%" --js-runtimes "deno:%TOOLS%\deno.exe" -f "best[vcodec^=avc1]/best" -o "Video\%%(title)s.%%(ext)s" --no-playlist "%URL%"
 :done
 set "DLERR=%ERRORLEVEL%"
 echo.
