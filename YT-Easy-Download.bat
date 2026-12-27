@@ -21,9 +21,13 @@ if exist "%TOOLS%\ffmpeg.exe" set /a FOUND+=1
 if exist "%TOOLS%\deno.exe" set /a FOUND+=1
 echo Checking tools... %FOUND%/3 found
 
-rem ===== Remove broken yt-dlp if it cannot run =====
+rem ===== Remove broken tools if they cannot run =====
 if exist "%TOOLS%\yt-dlp.exe" "%TOOLS%\yt-dlp.exe" --version >nul 2>&1
-if errorlevel 1 if exist "%TOOLS%\yt-dlp.exe" del /f /q "%TOOLS%\yt-dlp.exe"
+if errorlevel 1 if exist "%TOOLS%\yt-dlp.exe" ( attrib -R "%TOOLS%\yt-dlp.exe" >nul 2>&1 & del /f /q "%TOOLS%\yt-dlp.exe" )
+if exist "%TOOLS%\ffmpeg.exe" "%TOOLS%\ffmpeg.exe" -version >nul 2>&1
+if errorlevel 1 if exist "%TOOLS%\ffmpeg.exe" ( attrib -R "%TOOLS%\ffmpeg.exe" >nul 2>&1 & del /f /q "%TOOLS%\ffmpeg.exe" )
+if exist "%TOOLS%\deno.exe" "%TOOLS%\deno.exe" --version >nul 2>&1
+if errorlevel 1 if exist "%TOOLS%\deno.exe" ( attrib -R "%TOOLS%\deno.exe" >nul 2>&1 & del /f /q "%TOOLS%\deno.exe" )
 rem ===== Download missing tools from official sources =====
 if not exist "%TOOLS%\yt-dlp.exe" (
   echo Downloading yt-dlp from official GitHub...
@@ -55,7 +59,7 @@ echo Tools ready %FOUND%/3. Python is not needed.
 echo.
 rem ===== Ask user =====
 set /p URL=Paste video link and press Enter: 
-if "!URL!"=="" ( echo No link given. & pause & exit /b )
+if --no-playlist --trim-filenames 150 "!URL!"=="" ( echo No link given. & pause & exit /b )
 echo.
 echo 1. Video normal
 echo 2. Audio MP3
@@ -71,14 +75,15 @@ echo Invalid choice. Run again and choose 1, 2 or 3.
 pause
 exit /b
 :audio
-"%TOOLS%\yt-dlp.exe" --ffmpeg-location "%TOOLS%" --js-runtimes "deno:%TOOLS%\deno.exe" --progress-template "download:Downloading %%(progress._percent_str)s complete - %%(progress._speed_str)s - ETA %%(progress._eta_str)s" -x --audio-format mp3 -o "Audio\%%(title)s.%%(ext)s" "!URL!"
+"%TOOLS%\yt-dlp.exe" --ffmpeg-location "%TOOLS%" --js-runtimes "deno:%TOOLS%\deno.exe" --progress-template "download:Downloading %%(progress._percent_str)s complete - %%(progress._speed_str)s - ETA %%(progress._eta_str)s" -x --audio-format mp3 -o "Audio\%%(title)s.%%(ext)s" --no-playlist --trim-filenames 150 "!URL!"
 goto done
 :best
-"%TOOLS%\yt-dlp.exe" --ffmpeg-location "%TOOLS%" --js-runtimes "deno:%TOOLS%\deno.exe" --progress-template "download:Downloading %%(progress._percent_str)s complete - %%(progress._speed_str)s - ETA %%(progress._eta_str)s" -f "bestvideo[vcodec^=avc1]+bestaudio/bestvideo+bestaudio" --merge-output-format mp4 -o "Video\%%(title)s.%%(ext)s" "!URL!"
+"%TOOLS%\yt-dlp.exe" --ffmpeg-location "%TOOLS%" --js-runtimes "deno:%TOOLS%\deno.exe" --progress-template "download:Downloading %%(progress._percent_str)s complete - %%(progress._speed_str)s - ETA %%(progress._eta_str)s" -f "bestvideo[vcodec^=avc1]+bestaudio/bestvideo+bestaudio" --merge-output-format mp4 -o "Video\%%(title)s.%%(ext)s" --no-playlist --trim-filenames 150 "!URL!"
 goto done
 :normal
-"%TOOLS%\yt-dlp.exe" --ffmpeg-location "%TOOLS%" --js-runtimes "deno:%TOOLS%\deno.exe" --progress-template "download:Downloading %%(progress._percent_str)s complete - %%(progress._speed_str)s - ETA %%(progress._eta_str)s" -f "best[vcodec^=avc1]/best" -o "Video\%%(title)s.%%(ext)s" "!URL!"
+"%TOOLS%\yt-dlp.exe" --ffmpeg-location "%TOOLS%" --js-runtimes "deno:%TOOLS%\deno.exe" --progress-template "download:Downloading %%(progress._percent_str)s complete - %%(progress._speed_str)s - ETA %%(progress._eta_str)s" -f "best[vcodec^=avc1]/best" -o "Video\%%(title)s.%%(ext)s" --no-playlist --trim-filenames 150 "!URL!"
 :done
+set "DLERR=%ERRORLEVEL%"
 echo.
-if errorlevel 1 ( echo Download failed. Check link and internet. ) else ( echo Done. Check Video or Audio folder )
+if not "%DLERR%"=="0" ( echo Download failed. Check link and internet. ) else ( echo Done. Check Video or Audio folder )
 pause
