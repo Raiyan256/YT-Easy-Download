@@ -14,3 +14,11 @@ A simple Windows batch downloader made by Rai. Paste a video link, choose video,
 Works with YouTube, Facebook, Instagram, TikTok, X, and 1700+ sites supported by yt-dlp. Private or DRM-protected content will not download.
 
 Videos are saved in H.264 so they open directly in Premiere Pro and other editors.
+
+## Who made this
+
+Made by **Rai** ([@Raiyan256](https://github.com/Raiyan256)), with help from Muse.
+
+## License
+
+Free to use and share. yt-dlp, ffmpeg, and Deno belong to their own projects and are downloaded from their official sources on first run.
